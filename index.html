@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Surprise 🎉</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1f7a4f, #3ddc97);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .container {
+    padding: 20px;
+    max-width: 360px;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+
+  /* Envelope */
+  .envelope {
+    position: relative;
+    width: 260px;
+    height: 170px;
+    background: #ffffff;
+    margin: 30px auto;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #e6e6e6;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 2;
+  }
+
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .button {
+    background: #1f7a4f;
+    color: #fff;
+    border: none;
+    padding: 14px 22px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+
+  .button:hover {
+    background: #145c3a;
+  }
+
+  /* Reveal section */
+  .reveal {
+    display: none;
+    animation: fadeIn 1.2s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Ticket */
+  .ticket {
+    background: #ffffff;
+    color: #1f7a4f;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px auto;
+    width: 100%;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  }
+
+  .ticket h2 {
+    margin: 5px 0;
+  }
+
+  .from {
+    margin-top: 20px;
+    font-weight: bold;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+  <h1>Happy Birthday 🎉</h1>
+  <p>We promise this isn’t socks.</p>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+  </div>
+
+  <button class="button" onclick="openEnvelope()">Birthday Surprise</button>
+
+  <div class="reveal" id="reveal">
+    <h1>🎶 You’re Going to a Concert! 🎶</h1>
+
+    <div class="ticket">
+      <h2>Goo Goo Dolls</h2>
+      <p><strong>📍 Milwaukee, WI</strong></p>
+      <p>BMO Pavilion</p>
+      <p><strong>🗓 August 6, 2026</strong></p>
+    </div>
+
+    <p>Clear your schedule.  
+    Sing loudly.  
+    Relive the 90s.</p>
+
+    <div class="from">❤️ From Megan & Zach</div>
+  </div>
+</div>
+
+<script>
+  function openEnvelope() {
+    document.getElementById("envelope").classList.add("open");
+    startConfetti();
+    setTimeout(() => {
+      document.getElementById("reveal").style.display = "block";
+    }, 900);
+  }
+
+  /* Simple Confetti */
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const confettiPieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    size: Math.random() * 6 + 4,
+    speed: Math.random() * 3 + 2,
+  }));
+
+  function startConfetti() {
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach(p => {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = -10;
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>
